@@ -31,18 +31,23 @@
 
     <!-- HERO SECTION -->
     <section id="home" class="hero">
-        <div class="hero-overlay"></div>
-        <div class="hero-content fade-in">
-            <h1 class="hero-title">Expert Craftsmanship<br>Reliable Service</h1>
-            <p class="hero-subtitle">Transforming houses into homes with precision and care</p>
-            <div class="hero-buttons">
-                <a href="#contact" class="btn btn-primary">Get a Quote</a>
-                <a href="#services" class="btn btn-secondary">Our Services</a>
+        <div class="hero-layout">
+            <div class="hero-content fade-in">
+                <p class="eyebrow">Hampton Roads</p>
+                <h1 class="hero-title">Expert<br>Craftsmanship<br>Reliable Service</h1>
+                <p class="hero-subtitle">Transforming houses into homes with precision and care</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Get a Quote</a>
+                    <a href="#services" class="btn btn-secondary">Our Services</a>
+                </div>
             </div>
-        </div>
-        <div class="scroll-indicator">
-            <span>Scroll</span>
-            <div class="scroll-line"></div>
+            <div class="hammer-stage">
+                <canvas id="hammer-canvas" aria-label="Claw hammer made of particles. Drag through it to break it apart."></canvas>
+                <div class="hammer-ui">
+                    <p class="hammer-hint" id="hammer-hint">Drag through the hammer</p>
+                    <button type="button" class="hammer-reset" id="hammer-reset" hidden>Reform</button>
+                </div>
+            </div>
         </div>
     </section>
 
