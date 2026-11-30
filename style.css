@@ -28,7 +28,8 @@ section[id] {
 }
 
 body {
-    font-family: "Karla", "Palatino Linotype", Palatino, serif;
+    font-family: "Fraunces", "Palatino Linotype", Palatino, serif;
+    font-weight: 460;
     line-height: 1.65;
     color: var(--ink);
     background: var(--paper);
@@ -108,9 +109,8 @@ h1, h2, h3, .logo span, .stat-number, .service-number {
 }
 
 .logo span {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-weight: 560;
-    font-style: italic;
     letter-spacing: -0.02em;
 }
 
@@ -193,12 +193,11 @@ h1, h2, h3, .logo span, .stat-number, .service-number {
 }
 
 .hero-layout {
+    position: relative;
     width: min(1080px, 100%);
+    min-height: 70vh;
     margin: 0 auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.9fr);
-    gap: 2.2rem;
-    align-items: center;
+    display: block;
 }
 
 .eyebrow {
@@ -218,17 +217,24 @@ h1, h2, h3, .logo span, .stat-number, .service-number {
     margin-bottom: 1.1rem;
 }
 
-.hero-title em {
-    font-style: italic;
-    font-weight: 560;
-    color: var(--clay-deep);
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: min(34rem, 100%);
+    padding-top: 6vh;
+    pointer-events: none;
+}
+
+.hero-buttons,
+.hero-buttons a {
+    pointer-events: auto;
 }
 
 .hero-subtitle {
-    font-size: 1.2rem;
-    font-style: italic;
+    font-size: 1.35rem;
+    font-weight: 460;
     color: var(--ink-soft);
-    max-width: 28rem;
+    max-width: 26rem;
     margin-bottom: 1.8rem;
 }
 
@@ -242,8 +248,8 @@ h1, h2, h3, .logo span, .stat-number, .service-number {
     padding: 0.85rem 1.35rem;
     border-radius: 999px;
     text-decoration: none;
-    font-family: "Karla", sans-serif;
-    font-weight: 650;
+    font-family: "Fraunces", "Palatino Linotype", Palatino, serif;
+    font-weight: 560;
     font-size: 0.98rem;
     transition: transform 0.2s ease, background 0.2s ease;
 }
@@ -271,18 +277,17 @@ h1, h2, h3, .logo span, .stat-number, .service-number {
 }
 
 .hammer-stage {
-    position: relative;
-    height: min(64vh, 600px);
-    min-height: 420px;
-    border-radius: 2.4rem 4.2rem 3rem 3.6rem;
-    background:
-        linear-gradient(165deg, rgba(255, 252, 247, 0.72), rgba(255, 236, 220, 0.38));
-    border: 1px solid rgba(255, 255, 255, 0.78);
-    box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(16px) saturate(1.2);
-    -webkit-backdrop-filter: blur(16px) saturate(1.2);
-    overflow: hidden;
-    transform: rotate(1.2deg);
+    position: absolute;
+    z-index: 1;
+    right: -6%;
+    top: 46%;
+    width: min(760px, 68vw);
+    height: min(760px, 78vh);
+    transform: translateY(-50%);
+    background: none;
+    border: 0;
+    box-shadow: none;
+    pointer-events: none;
 }
 
 .hammer-stage::before {
@@ -298,13 +303,10 @@ h1, h2, h3, .logo span, .stat-number, .service-number {
 }
 
 #hammer-canvas {
-    position: relative;
-    z-index: 1;
     width: 100%;
     height: 100%;
     display: block;
-    touch-action: none;
-    cursor: crosshair;
+    pointer-events: none;
 }
 
 .hammer-ui {
@@ -322,18 +324,13 @@ h1, h2, h3, .logo span, .stat-number, .service-number {
 
 .hammer-hint,
 .hammer-reset {
-    font-family: "Karla", sans-serif;
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-family: "Fraunces", "Palatino Linotype", Palatino, serif;
+    font-size: 1rem;
+    font-weight: 460;
 }
 
 .hammer-hint {
     margin: 0;
-    padding: 0.4rem 0.75rem;
-    border-radius: 999px;
-    background: rgba(255, 250, 244, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.8);
     color: var(--ink-soft);
 }
 
@@ -381,11 +378,9 @@ h1, h2, h3, .logo span, .stat-number, .service-number {
 .section-label {
     display: inline-block;
     color: var(--moss);
-    font-family: "Karla", sans-serif;
-    font-weight: 650;
-    font-size: 0.78rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-family: "Fraunces", "Palatino Linotype", Palatino, serif;
+    font-weight: 560;
+    font-size: 0.95rem;
     margin-bottom: 0.7rem;
 }
 
@@ -427,7 +422,6 @@ h1, h2, h3, .logo span, .stat-number, .service-number {
 }
 
 .service-number {
-    font-style: italic;
     font-size: 1.35rem;
     color: var(--clay);
     margin-bottom: 1.4rem;
@@ -531,7 +525,6 @@ h1, h2, h3, .logo span, .stat-number, .service-number {
 
 .footer-brand h3 {
     font-family: "Fraunces", Palatino, serif;
-    font-style: italic;
     font-weight: 560;
     font-size: 1.45rem;
     margin-bottom: 0.2rem;
@@ -579,8 +572,12 @@ h1, h2, h3, .logo span, .stat-number, .service-number {
     }
 
     .hammer-stage {
-        height: 440px;
-        min-height: 0;
+        position: relative;
+        right: auto;
+        top: auto;
+        width: 100%;
+        height: 420px;
+        margin-top: 0.5rem;
         transform: none;
     }
 

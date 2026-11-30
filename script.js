@@ -84,7 +84,6 @@ if (canvas) {
     let width = 0;
     let height = 0;
     let dpr = 1;
-    let dragging = false;
     let lastPoint = null;
     let reforming = false;
     let released = 0;
@@ -377,8 +376,8 @@ if (canvas) {
         });
 
         if (pointer && !reforming) {
-            ctx.globalAlpha = 0.85;
-            ctx.strokeStyle = 'rgba(244, 215, 164, 0.9)';
+            ctx.globalAlpha = 0.55;
+            ctx.strokeStyle = 'rgba(157, 79, 50, 0.7)';
             ctx.lineWidth = 1.25;
             ctx.beginPath();
             ctx.arc(pointer.x, pointer.y, RADIUS * 0.45, 0, Math.PI * 2);
@@ -393,31 +392,18 @@ if (canvas) {
         requestAnimationFrame(frame);
     }
 
-    canvas.addEventListener('pointerdown', event => {
-        dragging = true;
-        canvas.setPointerCapture(event.pointerId);
-        lastPoint = localPoint(event);
-        pointer = lastPoint;
-        disintegrateAt(lastPoint.x, lastPoint.y, 6);
-    });
+    const hero = canvas.closest('.hero');
 
-    canvas.addEventListener('pointermove', event => {
+    hero.addEventListener('pointermove', event => {
         const point = localPoint(event);
         pointer = point;
-        if (!dragging || !lastPoint) return;
-        disintegrateSegment(lastPoint, point);
+        if (lastPoint) disintegrateSegment(lastPoint, point);
         lastPoint = point;
     });
 
-    function endDrag() {
-        dragging = false;
+    hero.addEventListener('pointerleave', () => {
         lastPoint = null;
-    }
-
-    canvas.addEventListener('pointerup', endDrag);
-    canvas.addEventListener('pointercancel', endDrag);
-    canvas.addEventListener('pointerleave', () => {
-        if (!dragging) pointer = null;
+        pointer = null;
     });
 
     canvas.addEventListener('keydown', event => {
