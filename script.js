@@ -290,6 +290,7 @@ if (canvas) {
 
     function resize() {
         const rect = canvas.getBoundingClientRect();
+        if (rect.width < 20 || rect.height < 20) return;
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         width = Math.max(1, Math.round(rect.width));
         height = Math.max(1, Math.round(rect.height));
@@ -431,5 +432,8 @@ if (canvas) {
 
     resize();
     window.addEventListener('resize', resize);
+    if (window.ResizeObserver) {
+        new ResizeObserver(resize).observe(canvas);
+    }
     requestAnimationFrame(frame);
 }
