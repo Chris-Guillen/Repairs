@@ -47,8 +47,8 @@ const navbar = document.querySelector('.navbar');
 window.addEventListener('scroll', () => {
     if (!navbar) return;
     navbar.style.boxShadow = window.pageYOffset > 80
-        ? '0 10px 40px rgba(0,0,0,0.35)'
-        : 'none';
+        ? '0 16px 40px rgba(90, 58, 36, 0.14)'
+        : '';
 });
 
 const observer = new IntersectionObserver((entries) => {
